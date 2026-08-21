@@ -29,6 +29,12 @@ jobs:
         run: npm install
       - name: Build with Hexo
         run: npx hexo generate
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name my-blog --commit-dirty=true
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
